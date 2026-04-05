@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudarshan G A | Android Automotive Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0d1b2a;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #f4f7fb;
+      --muted: #b9c6d6;
+      --accent: #46c2ff;
+      --accent2: #7c5cff;
+      --success: #5ef0b3;
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(70,194,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(124,92,255,0.16), transparent 32%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    nav {
+      position: sticky;
+      top: 18px;
+      z-index: 999;
+      width: min(92%, var(--max));
+      margin: 18px auto 0;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, var(--accent), #ffffff, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      padding: 90px 0 40px;
+    }
+
+    .hero-text .tag {
+      display: inline-flex;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--success);
+      border: 1px solid rgba(94,240,179,0.25);
+      background: rgba(94,240,179,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), #fff, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(70,194,255,0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(70,194,255,0.15);
+      top: -30px;
+      right: -30px;
+      filter: blur(10px);
+    }
+
+    .profile-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      font-size: 3rem;
+      font-weight: 800;
+      box-shadow: 0 0 40px rgba(70,194,255,0.28);
+    }
+
+    .profile-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .profile-box p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat h4 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .stat p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .about-grid,
+    .projects-grid,
+    .skills-grid,
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .card {
+      padding: 28px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 14px rgba(70,194,255,0.35);
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item span {
+      color: var(--accent);
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-card {
+      padding: 24px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .contact-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .skill-card h4 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .project-top {
+      height: 180px;
+      background: linear-gradient(135deg, rgba(70,194,255,0.22), rgba(124,92,255,0.22));
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .project-body h3 {
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(70,194,255,0.08);
+      border: 1px solid rgba(70,194,255,0.18);
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-card {
+      padding: 24px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .contact-card h4 {
+      margin-bottom: 10px;
+    }
+
+    .contact-card p,
+    .contact-card a {
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .about-grid,
+      .projects-grid,
+      .skills-grid,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        padding: 14px 16px;
+        top: 10px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        justify-content: flex-end;
+      }
+
+      .hero,
+      .about-grid,
+      .projects-grid,
+      .skills-grid,
+      .contact-grid,
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="glass">
+    <div class="logo">Sudarshan.dev</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div class="hero-text fade-up">
+        <div class="tag">Android Automotive Software Developer • Open to Opportunities</div>
+        <h1>Hi, I'm <span>Sudarshan G A</span><br>Android Automotive Software Developer</h1>
+        <p>
+          Android Automotive Software Developer with 1+ year of experience at HARMAN International developing infotainment solutions for Subaru vehicles. Experienced in Android Automotive OS, Android Auto, DCSM, CarPlay integration, REST APIs, defect resolution, regression testing, CI/CD, and Agile software delivery. Passionate about building scalable automotive software, automation frameworks, and Android applications.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card glass fade-up">
+        <div class="profile-box">
+          <div class="avatar">SG</div>
+          <h3>Sudarshan G A</h3>
+          <p>
+            Android Automotive OS • Android Auto • CarPlay Integration • Java • Kotlin • Python
+          </p>
+
+          <div class="mini-stats">
+            <div class="stat">
+              <h4>1+ Year</h4>
+              <p>HARMAN Experience</p>
+            </div>
+            <div class="stat">
+              <h4>4+</h4>
+              <p>Featured Projects</p>
+            </div>
+            <div class="stat">
+              <h4>AAOS</h4>
+              <p>Automotive Focus</p>
+            </div>
+            <div class="stat">
+              <h4>Agile</h4>
+              <p>Delivery Mindset</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title fade-up">
+        <h2>About Me</h2>
+        <p>A quick overview of my professional background, automotive software experience, and development journey.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card glass fade-up">
+          <h3>Professional Summary</h3>
+          <p>
+            I am Sudarshan G A, an Android Automotive Software Developer based in Bengaluru, Karnataka, India. I currently work at HARMAN International on Subaru infotainment solutions, focusing on Android Automotive features, DCSM, CarPlay integration, debugging, regression testing, CI/CD support, and Agile software delivery. I enjoy building scalable automotive systems, automation tools, Android applications, and modern software solutions that solve real-world problems.
+          </p>
+        </div>
+
+        <div class="card glass fade-up">
+          <h3>Experience & Journey</h3>
+          <div class="timeline-item">
+            <h4>Software Developer — HARMAN International, Subaru Division</h4>
+            <span>Jan 2026 – Present • Bengaluru</span>
+            <p>Developing Android Automotive infotainment features, supporting DCSM and CarPlay integration, resolving software defects, participating in sprint planning, code reviews, release activities, and CI/CD validation.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Software Engineering Intern — HARMAN International</h4>
+            <span>Feb 2025 – Dec 2025 • Bengaluru</span>
+            <p>Supported Android Automotive platform development and testing, assisted REST API integration, performed regression testing, debugging, defect validation, and worked with JIRA, Git, and Android Studio.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Android Application Development Intern — Skill Craft Technology</h4>
+            <span>Nov 2024</span>
+            <p>Built Android applications in Java using Android Studio, activities, intents, layouts, XML, and learned application lifecycle, UI design, navigation, and debugging.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Java Programming Intern — CodeCasa</h4>
+            <span>Jul 2024 – Aug 2024</span>
+            <p>Developed Java-based mini projects including calculator, library management system, and reservation system while strengthening OOP and debugging skills.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Data Science Intern — Gradtwin</h4>
+            <span>Sep 2024 – Dec 2024</span>
+            <p>Worked on data cleaning, preprocessing, exploratory analysis, basic machine learning tasks, and visual reports using Python, Pandas, and NumPy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title fade-up">
+        <h2>My Skills</h2>
+        <p>Core technologies, tools, and domains I work with across automotive software, Android, web, and data-driven projects.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glass fade-up">
+          <h4>Java & Kotlin</h4>
+          <p>Strong foundation in object-oriented programming, Android development, and automotive software implementation.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>Android & Automotive</h4>
+          <p>Android Automotive OS, Android Auto, Android SDK, Android Studio, CarPlay integration, DCSM, and ADB workflows.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>Python</h4>
+          <p>Automation, testing support, data handling, dashboards, app usage analytics, and project scripting.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>Web & Backend Basics</h4>
+          <p>HTML, CSS, JavaScript, XML, JSON, REST APIs, and MySQL for end-to-end project development.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>Testing & CI/CD</h4>
+          <p>Regression testing, debugging, defect validation, automation testing, build validation, and CI/CD support.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>Tools & Platforms</h4>
+          <p>Git, GitHub, JIRA, Jenkins, VS Code, Linux, Android Studio, and collaborative development workflows.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>Methodologies</h4>
+          <p>Agile, Scrum, SDLC, code reviews, sprint planning, and structured software delivery practices.</p>
+        </div>
+        <div class="skill-card glass fade-up">
+          <h4>AI & Data</h4>
+          <p>Pandas, NumPy, data analysis, prompt engineering, generative AI basics, and insight-driven solutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title fade-up">
+        <h2>Featured Projects</h2>
+        <p>Highlighted projects that reflect my experience in automotive software, dashboards, IoT systems, and web application development.</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card glass fade-up">
+          <div class="project-top">Project 01</div>
+          <div class="project-body">
+            <h3>Android Auto & CarPlay Automation Framework</h3>
+            <p>Built an automation testing framework for Android Auto and CarPlay infotainment validation using Appium, Python, and ADB. Automated notification, media, and navigation scenarios to reduce manual effort and improve testing efficiency.</p>
+            <div class="tags">
+              <span class="tag-chip">Android Automotive</span>
+              <span class="tag-chip">Appium</span>
+              <span class="tag-chip">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass fade-up">
+          <div class="project-top">Project 02</div>
+          <div class="project-body">
+            <h3>App Usage Tracker Dashboard</h3>
+            <p>Developed a Python-based dashboard to track user login time, application usage, active time, and click activity. Implemented tracking for desktop and web applications with daily usage summaries and stakeholder-friendly interactive reports.</p>
+            <div class="tags">
+              <span class="tag-chip">Python</span>
+              <span class="tag-chip">Streamlit</span>
+              <span class="tag-chip">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass fade-up">
+          <div class="project-top">Project 03</div>
+          <div class="project-body">
+            <h3>Life Detection System for Landslide Operations</h3>
+            <p>Designed an IoT-based rescue support system using ESP32, PIR sensor, sound sensor, Python, and Blynk to detect human presence in landslide or building-collapse scenarios and provide real-time alerts.</p>
+            <div class="tags">
+              <span class="tag-chip">ESP32</span>
+              <span class="tag-chip">IoT</span>
+              <span class="tag-chip">Blynk</span>
+            </div>
+          </div>
+        </div>
+      <div class="project-card glass fade-up">
+          <div class="project-top">Project 04</div>
+          <div class="project-body">
+            <h3>Naan Mudhalvan E-Commerce Application</h3>
+            <p>Developed a full-stack e-commerce web application with product listing, cart, login, and order functionality using HTML, CSS, JavaScript, and MySQL with authentication and database integration.</p>
+            <div class="tags">
+              <span class="tag-chip">HTML</span>
+              <span class="tag-chip">JavaScript</span>
+              <span class="tag-chip">MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title fade-up">
+        <h2>Contact Me</h2>
+        <p>Feel free to reach out for Android, Android Automotive, automotive software, automation, or software engineering opportunities.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card glass fade-up">
+          <h4>Email</h4>
+          <p><a href="mailto:gasudarshan3@gmail.com">gasudarshan3@gmail.com</a></p>
+        </div>
+        <div class="contact-card glass fade-up">
+          <h4>LinkedIn</h4>
+          <a href="https://linkedin.com/in/sudarshan-ga" target="_blank">linkedin.com/in/sudarshan-ga</a>
+        </div>
+        <div class="contact-card glass fade-up">
+          <h4>GitHub</h4>
+          <a href="https://github.com/sudarshan-tech1349" target="_blank">github.com/sudarshan-tech1349</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Sudarshan G A • Bengaluru, Karnataka, India • Built as a modern developer portfolio
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
